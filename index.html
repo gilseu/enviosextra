@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="description" content="Controle de gastos para Envios Extra" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.svg" />
+  <title>Controle Envios Extra</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-white min-h-screen">
+  <div class="max-w-7xl mx-auto p-4 pb-28 space-y-5">
+    <header class="space-y-2">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight">Controle Envios Extra</h1>
+          <p class="text-slate-400 text-sm">Corridas, combustível, lucro líquido e histórico.</p>
+        </div>
+        <button id="installBtn" class="hidden shrink-0 bg-emerald-600 hover:bg-emerald-700 px-3 py-2 rounded-xl text-sm font-bold">
+          Baixar app
+        </button>
+      </div>
+    </header>
+
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <article class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+        <p class="text-xs text-slate-400">Total bruto</p>
+        <h2 id="totalBruto" class="text-xl font-black text-green-400">R$ 0,00</h2>
+      </article>
+      <article class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+        <p class="text-xs text-slate-400">Combustível</p>
+        <h2 id="totalCombustivel" class="text-xl font-black text-red-400">R$ 0,00</h2>
+      </article>
+      <article class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+        <p class="text-xs text-slate-400">Líquido</p>
+        <h2 id="totalLiquido" class="text-xl font-black text-blue-400">R$ 0,00</h2>
+      </article>
+      <article class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+        <p class="text-xs text-slate-400">KM rodados</p>
+        <h2 id="totalKm" class="text-xl font-black text-yellow-400">0 km</h2>
+      </article>
+    </section>
+
+    <main class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+      <section class="bg-slate-900 border border-slate-800 p-4 rounded-2xl lg:col-span-1">
+        <div class="flex items-center justify-between mb-4">
+          <h2 id="formTitle" class="text-lg font-black">Nova corrida</h2>
+          <button id="cancelEditBtn" class="hidden text-sm bg-slate-700 hover:bg-slate-600 px-3 py-2 rounded-xl">Cancelar edição</button>
+        </div>
+
+        <form id="formCorrida" class="space-y-3">
+          <input id="editingId" type="hidden" />
+
+          <div>
+            <label class="text-xs text-slate-400">Data</label>
+            <input id="data" type="date" required class="w-full mt-1 p-3 rounded-xl bg-slate-800 border border-slate-700 outline-none focus:border-blue-500">
+          </div>
+
+          <div>
+            <label class="text-xs text-slate-400">Local de coleta</label>
+            <input id="local" type="text" required placeholder="Ex: Mercado Livre Itajaí" class="w-full mt-1 p-3 rounded-xl bg-slate-800 border border-slate-700 outline-none focus:border-blue-500">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-slate-400">Valor da corrida</label>
+              <input id="valor" type="number" step="0.01" min="0" required placeholder="120" class="w-full mt-1 p-3 rounded-xl bg-slate-800 border border-slate-700 outline-none focus:border-blue-500">
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">KM feitos</label>
+              <input id="km" type="number" step="0.1" min="0" required placeholder="85" class="w-full mt-1 p-3 rounded-xl bg-slate-800 border border-slate-700 outline-none focus:border-blue-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-slate-400">Consumo KM/L</label>
+              <input id="kmLitro" type="number" step="0.1" min="0.1" required placeholder="11" class="w-full mt-1 p-3 rounded-xl bg-slate-800 border border-slate-700 outline-none focus:border-blue-500">
+            </div>
+            <div>
+              <label class="text-xs text-slate-400">Preço do litro</label>
+              <input id="precoLitro" type="number" step="0.01" min="0" required placeholder="5.89" class="w-full mt-1 p-3 rounded-xl bg-slate-800 border border-slate-700 outline-none focus:border-blue-500">
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs text-slate-400">Observação</label>
+            <input id="obs" type="text" placeholder="Opcional" class="w-full mt-1 p-3 rounded-xl bg-slate-800 border border-slate-700 outline-none focus:border-blue-500">
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 bg-slate-800 p-3 rounded-2xl">
+            <div>
+              <p class="text-xs text-slate-400">Gasto combustível</p>
+              <strong id="previewCombustivel" class="text-red-400">R$ 0,00</strong>
+            </div>
+            <div>
+              <p class="text-xs text-slate-400">Líquido</p>
+              <strong id="previewLiquido" class="text-blue-400">R$ 0,00</strong>
+            </div>
+          </div>
+
+          <button id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded-xl font-black">
+            Salvar corrida
+          </button>
+        </form>
+      </section>
+
+      <section class="space-y-5 lg:col-span-2">
+        <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+          <h2 class="text-lg font-black mb-3">Filtros</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <input id="filtroInicio" type="date" class="p-3 rounded-xl bg-slate-800 border border-slate-700 outline-none focus:border-blue-500" title="Data inicial">
+            <input id="filtroFim" type="date" class="p-3 rounded-xl bg-slate-800 border border-slate-700 outline-none focus:border-blue-500" title="Data final">
+            <input id="filtroLocal" type="text" placeholder="Filtrar local" class="p-3 rounded-xl bg-slate-800 border border-slate-700 outline-none focus:border-blue-500">
+            <button onclick="limparFiltros()" class="bg-slate-700 hover:bg-slate-600 p-3 rounded-xl font-bold">Limpar</button>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <h2 class="text-lg font-black">Resumo</h2>
+            <div class="flex gap-2">
+              <button onclick="exportarBackup()" class="bg-slate-700 hover:bg-slate-600 px-3 py-2 rounded-xl text-sm font-bold">Exportar</button>
+              <label class="bg-slate-700 hover:bg-slate-600 px-3 py-2 rounded-xl text-sm font-bold cursor-pointer">
+                Importar
+                <input id="importInput" type="file" accept="application/json" class="hidden" onchange="importarBackup(event)">
+              </label>
+            </div>
+          </div>
+          <div id="resumoLocal" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+          <h2 class="text-lg font-black mb-3">Corridas salvas</h2>
+          <div id="listaCorridas" class="space-y-3"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+<script src="app.js"></script>
+</body>
+</html>
